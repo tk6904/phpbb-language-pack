@@ -84,6 +84,12 @@ en 側は gist を `patch -p2` で当てたあと、**公式フルパッケー�
 
 3.3.18 では `ext/phpbb/viglink/language/en/viglink_common.php` が新規追加されていたが、**この gist の言語差分には載っていなかった**。フルパッケージを開いて初めて気づいたもので、差分だけ追っていたら 1 ファイル欠けたまま出荷していた。
 
+3.3.20 では `viglink_module_acp.php` の en 2 件が文面だけ変わっていた。これも gist に載らず、キー集合が同じなので `ext_verify.php` でも拾えない。viglink の en の変更は毎回履歴で確認する:
+
+```bash
+gh api 'repos/phpbb-extensions/viglink/commits?path=language/en&per_page=5' --jq '.[]|.commit.committer.date+" "+.commit.message'
+```
+
 確認する点:
 
 ```bash
@@ -164,9 +170,14 @@ php tools/ext_verify.php \
 - **`$lang` の PHP ファイルで `{VAR}` を placeholder 扱いしない。** phpBB が `$lang` 内で置換するのは `%s` 系だけ。`{VAR}` が実際の置換対象なのは `email/*.txt` のみ。`acp/posting.php` の `tokens` は説明文中に `{LOCAL_URL}` と書いている。
 - **`Subject:` 行の有無は en と照合する。** en 側にも `Subject:` を持たないテンプレートがある（`admin_send_email.txt` など）。
 
+### 検出できないもの
+
+- **入れ子のキーの欠落。** `lang_verify.php` は `$lang` の最上位キーしか比べない。3.3.20 で追加された `common.php` の `datetime.MERIDIEM` は、ja に無くても FAIL にならなかった。差分に入れ子の追加があれば手で確認する。
+- **同じ型の placeholder の入れ替わり。** `%1$s` と `%2$s` の役割が逆でも PASS になる。
+
 ### 既知の FAIL
 
-**3.3.18・3.3.19 は FAIL 0 件（PASS）。** バージョンディレクトリを追加したら、まず `lang_verify.php` を流して PASS を確認してから作業を始めること。
+**3.3.18〜3.3.20 は FAIL 0 件（PASS）。** バージョンディレクトリを追加したら、まず `lang_verify.php` を流して PASS を確認してから作業を始めること。
 
 3.3.17 には以下の 6 件が残っている。リリース済みの履歴として手を付けていない。3.3.18 では修正済みなので、3.3.17 を新バージョンのベースにする場合は取り込むこと。
 
