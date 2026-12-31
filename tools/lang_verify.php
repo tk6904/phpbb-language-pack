@@ -15,6 +15,10 @@
  *   4. phpBB 公式審査で過去に指摘された規約
  *   5. email/*.txt のファイル集合と placeholder
  *   6. 英語原文が訳文に混入していないこと
+ *   7. 英語版と同じ値のままの文言（訳抜け）がないこと。WARN。
+ *      英語のままでよい値は tools/lang_same_ok.php に登録する
+ *   8. %1$s と %2$s のように同じ型の番号付き placeholder を複数含む文のうち、
+ *      前の版から変わったものを表示する（役割の入れ替わりは機械では判定できない）
  */
 define('IN_PHPBB', true);
 
@@ -67,6 +71,25 @@ function mail_placeholders($s) {
 	preg_match_all('/\{[A-Z0-9_]+\}/', $s, $m);
 	$r = $m[0]; sort($r); return $r;
 }
+/** 番号なし placeholder の並び。渡された順に埋まるので、並びが en と違うと値がずれる */
+function unnumbered($s) { preg_match_all('/%[sd]/', $s, $m); return $m[0]; }
+/** 同じ型の番号付き placeholder を 2 種類以上含むか（入れ替わりが起こり得る文か） */
+function has_swappable($s) {
+	preg_match_all('/%\d+\$([sd])/', $s, $m);
+	$types = array();
+	foreach (array_unique($m[0]) as $i => $p) { $types[] = $m[1][$i]; }
+	return $types && max(array_count_values($types)) > 1;
+}
+/** 1 つ前の版の言語ディレクトリ。無ければ null */
+function previous_root($version) {
+	$found = null;
+	foreach (glob(dirname($version) . '/*/language/ja', GLOB_ONLYDIR) as $d) {
+		$v = basename(dirname(dirname($d)));
+		if (!preg_match('/^\d+(\.\d+)+$/', $v) || !version_compare($v, basename($version), '<')) { continue; }
+		if ($found === null || version_compare($v, $found, '>')) { $found = $v; }
+	}
+	return $found === null ? null : dirname($version) . "/$found/language";
+}
 function tag_list($s) { preg_match_all('#<[^>]+>#', $s, $m); return $m[0]; }
 function href_list($s) { preg_match_all('#href="([^"]+)"#', $s, $m); return $m[1]; }
 
@@ -113,6 +136,14 @@ foreach (php_files("$root/en") as $enf) {
 			$miss = array_diff($pe, $pj); $extra = array_diff($pj, $pe);
 			bad("$rel:$k placeholder  " . ($miss ? 'ja に欠落=[' . implode(',', $miss) . '] ' : '') . ($extra ? 'ja に余分=[' . implode(',', $extra) . ']' : ''));
 			$parity_bad++;
+		}
+		// 番号なしの %s / %d は並びも見る。en の複数形のどれかと一致すればよい
+		$en_orders = array_map('unnumbered', flatten($ev));
+		foreach (flatten($j[$k]) as $sub => $jv) {
+			if (count(unnumbered($jv)) > 1 && !in_array(unnumbered($jv), $en_orders, true)) {
+				bad("$rel:$k$sub 番号なし placeholder の並びが en と違う  ja=[" . implode(',', unnumbered($jv)) . ']');
+				$parity_bad++;
+			}
 		}
 		// タグ列の差異は WARN。既存訳には日本語の改行都合で <br /> を足した箇所が多数あり、
 		// この状態で phpBB 公式審査を通過している。ただし本セッションで SUPPORT_BODY の空 <li> と
@@ -194,9 +225,55 @@ foreach (php_files("$root/en") as $enf) {
 }
 if (!$leak) { good('訳文への英語原文の混入なし'); }
 
+echo "\n=== 7. 訳抜け（en と同じ値） ===\n";
+$same_ok = require __DIR__ . '/lang_same_ok.php';
+$same = 0;
+foreach (php_files("$root/en") as $enf) {
+	$rel = substr($enf, strlen("$root/en/"));
+	if (!file_exists("$root/ja/$rel")) { continue; }
+	$e = flatten(load_lang($enf)); $j = flatten(load_lang("$root/ja/$rel"));
+	foreach ($e as $path => $ev) {
+		if (!isset($j[$path]) || !preg_match('/[A-Za-z]/', $ev)) { continue; }
+		if (strcasecmp(trim($ev), trim($j[$path])) !== 0) { continue; }
+		if (preg_match('/^UTC([+-]\d+|%1\$s( - %2\$s)?)?$/', $ev)) { continue; }
+		$key = preg_replace('/^\[([^\]]*)\]/', '$1', $path);
+		if (isset($same_ok[$rel][$key]) && $same_ok[$rel][$key] === $ev) { continue; }
+		warn("$rel:$key 英語のまま  " . str_replace("\n", ' ', mb_strimwidth($ev, 0, 80, '...', 'UTF-8')));
+		$same++;
+	}
+}
+if (!$same) { good('英語のままの文言なし（除外リストを除く）'); }
+
+echo "\n=== 8. 番号付き placeholder の目視確認 ===\n";
+$prev = previous_root($version);
+echo $prev === null ? "  前の版が無いため全件を表示します\n" : "  " . basename(dirname($prev)) . " から変わった文だけを表示します\n";
+$review = 0;
+foreach (php_files("$root/ja") as $jaf) {
+	$rel = substr($jaf, strlen("$root/ja/"));
+	$e = flatten((array) load_lang("$root/en/$rel")); $j = flatten(load_lang($jaf));
+	$pe = $prev === null ? array() : flatten((array) load_lang("$prev/en/$rel"));
+	$pj = $prev === null ? array() : flatten((array) load_lang("$prev/ja/$rel"));
+	foreach ($j as $path => $jv) {
+		if (!has_swappable($jv)) { continue; }
+		// 日本語は [1] だけなので、en は同じキーの複数形をすべて見る
+		$base = preg_replace('/\[\d+\]$/', '', $path);
+		$variants = function ($all) use ($base) {
+			return array_filter($all, function ($p) use ($base) { return preg_replace('/\[\d+\]$/', '', $p) === $base; }, ARRAY_FILTER_USE_KEY);
+		};
+		$en_now = $variants($e);
+		if (isset($pj[$path]) && $pj[$path] === $jv && $variants($pe) === $en_now) { continue; }
+		echo '  確認  ' . $rel . ':' . preg_replace('/^\[([^\]]*)\]/', '$1', $path) . "\n";
+		echo '          en: ' . str_replace("\n", ' ', (string) end($en_now)) . "\n";
+		echo '          ja: ' . str_replace("\n", ' ', $jv) . "\n";
+		$review++;
+	}
+}
+if (!$review) { good('目視確認が必要な変更なし'); }
+
 echo "\n========================================\n";
 echo $fail === 0
 	? "RESULT: PASS  (assertions ok=$ok, fail=0, warn=$warn)\n"
 	: "RESULT: FAIL  (assertions ok=$ok, fail=$fail, warn=$warn)\n";
-if ($warn) { echo "WARN はタグ列の差異です。終了コードには影響しませんが、触ったキーについては目視で確認してください。\n"; }
+if ($warn) { echo "WARN のうち訳抜けは $same 件、残りはタグ列の差異です。終了コードには影響しませんが、触ったキーについては目視で確認してください。\n"; }
+if ($review) { echo "番号付き placeholder の目視確認が $review 件あります。%1\$s と %2\$s の役割が en と同じか確かめてください。\n"; }
 exit($fail === 0 ? 0 : 1);
