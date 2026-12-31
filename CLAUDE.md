@@ -182,7 +182,7 @@ php tools/ext_verify.php \
 
 ### 既知の FAIL
 
-**3.3.18〜3.3.20 は次の 1 件だけが残っている。** `common.php:IMAGE_FILETYPE_INVALID` は番号なしの `%d` と `%s` の並びが en と逆で、MIME タイプの位置に形式番号が出る（3.3.17 から）。直したらこの記述を消すこと。
+**3.3.20 は FAIL 0 件（PASS）。3.3.18 と 3.3.19 には次の 1 件が残っている。** `common.php:IMAGE_FILETYPE_INVALID` は番号なしの `%d` と `%s` の並びが en と逆で、MIME タイプの位置に形式番号が出る（3.3.17 から）。3.3.20 で修正済み。
 
 バージョンディレクトリを追加したら、まず `lang_verify.php` を流し、既知の FAIL 以外が無いことを確認してから作業を始めること。
 

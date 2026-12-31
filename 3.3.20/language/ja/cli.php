@@ -181,8 +181,8 @@ $lang = array_merge($lang, array(
 	'CLI_HELP_CRON_RUN'		=> $lang['CLI_DESCRIPTION_CRON_RUN'] . ' 任意で、指定したcronタスクのみを実行するようにcronタスク名を指定できます。',
 	'CLI_HELP_USER_ACTIVATE'	=> 'ユーザーアカウントを有効にするか、 --deactivate オプションを使用してアカウントを無効にします。
 任意で有効化メールをユーザーに送信するには、 --send-email オプションを使用します。 ',
-	'CLI_HELP_USER_ADD'		=> '％command.name％コマンドは新しいユーザーを追加します：
+	'CLI_HELP_USER_ADD'		=> '<info>%command.name%</info> コマンドは新しいユーザーを追加します：
 このコマンドをオプションなしで実行した場合は、入力するように求められます。
-任意で新しいユーザーにメールを送信するには、 --send-email オプションを使用します。',
+任意で新しいユーザーにメールを送信するには、<info>--send-email</info> オプションを使用します。',
 	'CLI_HELP_USER_RECLEAN'		=> 'ユーザー名を再クリーニングすると、保存されているすべてのユーザー名がチェックされ、クリーンバージョンも確実に保存されます。整理されたユーザー名は大文字と小文字を区別しない形式で、NFCは正規化されASCIIに変換されます。',
 ));

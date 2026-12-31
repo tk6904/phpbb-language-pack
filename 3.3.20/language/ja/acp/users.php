@@ -77,7 +77,7 @@ $lang = array_merge($lang, array(
 	'GROUP_DEMOTE'					=> 'グループリーダーを解任する',
 	'GROUP_PROMOTE'					=> 'グループリーダーを任命する',
 
-	'IP_WHOIS_FOR'			=> 'IP whois for %s',
+	'IP_WHOIS_FOR'			=> '%s の IP Whois 情報',
 
 	'LAST_ACTIVE'			=> '最近の訪問日時',
 
