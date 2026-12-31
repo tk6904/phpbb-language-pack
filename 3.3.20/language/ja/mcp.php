@@ -143,7 +143,7 @@ $lang = array_merge($lang, array(
 	'LOGVIEW_VIEWLOGS'			=> 'トピックログを見る',
 	'LOGVIEW_VIEWFORUM'			=> 'フォーラムを見る',
 	'LOOKUP_ALL'				=> '全IP Lookup',
-	'LOOKUP_IP'					=> 'IP Lookup',
+	'LOOKUP_IP'					=> 'IPアドレスを調べる',
 
 	'MARKED_NOTES_DELETED'		=> 'ユーザーノートの削除に成功しました',
 
@@ -259,7 +259,7 @@ $lang = array_merge($lang, array(
 	'NO_TOPICS_DELETED'			=> '削除されたトピックはありません',
 	'NO_TOPICS_QUEUE'			=> '承認待ちトピックはありません',
 
-	'ONLY_TOPIC'			=> 'Only topic “%s”',
+	'ONLY_TOPIC'			=> 'トピック “%s” のみ',
 	'OTHER_USERS'			=> 'この IPアドレス から投稿した他のユーザー',
 
 	'QUICKMOD_ACTION_NOT_ALLOWED' => "%s は quickmod アクションとして許可されていません",
@@ -296,9 +296,9 @@ $lang = array_merge($lang, array(
 	'READ_USERNOTES'		=> 'ユーザーノート',
 	'READ_WARNINGS'			=> '警告',
 	'REPORTER'			=> '通報したユーザー',
-	'REPORTED'			=> 'Reported',
-	'REPORTED_BY'			=> 'Reported by',
-	'REPORTED_ON_DATE'		=> 'on',
+	'REPORTED'			=> '通報',
+	'REPORTED_BY'			=> '通報者',
+	'REPORTED_ON_DATE'		=> '日時:',
 	'REPORTS_CLOSED_SUCCESS'	=> '選択した通報を審査済みにしました',
 	'REPORTS_DELETED_SUCCESS'	=> '選択した通報の削除に成功しました',
 	'REPORTS_TOTAL'			=> array(
@@ -335,7 +335,7 @@ $lang = array_merge($lang, array(
 	'RETURN_REPORTS'		=> '%s通報リストに戻る%s',
 	'RETURN_TOPIC_SIMPLE'		=> '%sトピックに戻る%s',
 
-	'SEARCH_POSTS_BY_USER'				=> 'Search posts by',
+	'SEARCH_POSTS_BY_USER'				=> '記事検索',
 	'SELECT_ACTION'					=> 'アクションを選択してください',
 	'SELECT_FORUM_GLOBAL_ANNOUNCEMENT'	=> 'グローバル告知トピックを表示するフォーラムを選択してください',
 	'SELECT_FORUM_GLOBAL_ANNOUNCEMENTS'	=> '選択したトピックにグローバル告知トピックが含まれています。グローバル告知トピックを表示するフォーラムを選択してください。',

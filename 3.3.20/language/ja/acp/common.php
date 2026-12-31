@@ -117,7 +117,7 @@ $lang = array_merge($lang, array(
 	'ACP_ICONS'			=> 'トピックアイコン',
 	'ACP_ICONS_SMILIES'		=> 'トピックアイコン/スマイリー',
 	'ACP_INACTIVE_USERS'		=> '無効アカウント',
-	'ACP_INDEX'			=> 'ACP index',
+	'ACP_INDEX'			=> 'AdminCP トップ',
 
 	'ACP_JABBER_SETTINGS'		=> 'Jabber 設定',
 
@@ -126,7 +126,7 @@ $lang = array_merge($lang, array(
 	'ACP_LOAD_SETTINGS'		=> 'サーバ負荷設定',
 	'ACP_LOGGING'			=> 'ログ',
 
-	'ACP_MAIN'				=> 'ACP index',
+	'ACP_MAIN'				=> 'AdminCP トップ',
 
 	'ACP_MANAGE_ATTACHMENTS'		=> '添付ファイルの管理',
 	'ACP_MANAGE_ATTACHMENTS_EXPLAIN'	=> 'ここでは記事とプライベートメッセージに添付したファイルを参照したり削除したりすることができます',
@@ -182,7 +182,7 @@ $lang = array_merge($lang, array(
 	'ACP_STYLES_CACHE'		=> 'キャッシュを消去する',
 	'ACP_STYLES_INSTALL'		=> 'スタイルのインストール',
 
-	'ACP_SUBMIT_CHANGES'		=> 'Submit changes',
+	'ACP_SUBMIT_CHANGES'		=> '変更の送信',
 
 	'ACP_TEMPLATES'				=> 'テンプレート',
 	'ACP_THEMES'				=> 'テーマ',
@@ -278,7 +278,7 @@ $lang = array_merge($lang, array(
 
 	'MANAGE'			=> '管理',
 	'MENU_TOGGLE'			=> 'サイドメニュー 表示/非表示',
-	'MORE'				=> 'More',			// Not used at the moment
+	'MORE'				=> 'もっと見る',			// Not used at the moment
 	'MORE_INFORMATION'		=> '詳しくはこちら »',
 	'MOVE_DOWN'			=> '下に移動',
 	'MOVE_UP'			=> '上に移動',
@@ -314,7 +314,7 @@ $lang = array_merge($lang, array(
 	'SETTING_TOO_LONG'		=> '“%1$s” が長すぎます。%2$d 字以下にしてください。',
 	'SETTING_TOO_SHORT'		=> '“%1$s” が短すぎます。%2$d 字以上にしてください。',
 
-	'SHOW_ALL_OPERATIONS'	=> 'Show all operations',
+	'SHOW_ALL_OPERATIONS'	=> 'すべての操作を表示',
 
 	'TASKS_NOT_READY'		=> '待機していないタスク:',
 	'TASKS_READY'			=> '待機中のタスク:',

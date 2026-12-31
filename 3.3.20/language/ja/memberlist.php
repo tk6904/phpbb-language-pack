@@ -143,8 +143,8 @@ $lang = array_merge($lang, array(
 		1		=> 'アカウント有効化メールを %1$d 通送信しました<br />» %2$s',
 	),
 	'USER_ONLINE'			=> 'オンライン',
-	'USER_PRESENCE'			=> 'Board presence',
-	'USERS_PER_PAGE'		=> 'Users per page',
+	'USER_PRESENCE'			=> 'オンライン状況',
+	'USERS_PER_PAGE'		=> 'ページあたりのユーザー数',
 
 	'VIEWING_PROFILE'		=> '%s のプロフィールを閲覧中',
 	'VIEW_FACEBOOK_PROFILE'	=> 'Facebook のプロフィールを見る',

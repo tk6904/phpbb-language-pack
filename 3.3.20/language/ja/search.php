@@ -72,7 +72,7 @@ $lang = array_merge($lang, array(
 	'NO_RECENT_SEARCHES'		=> '最近検索されたキーワードはありません',
 	'NO_SEARCH'			=> '検索機能を使用するにはパーミッションが必要です',
 	'NO_SEARCH_RESULTS'		=> '検索に一致する記事が見つかりませんでした',
-	'NO_SEARCH_LOAD'		=> 'Sorry but you cannot use search at this time. The server has high load. Please try again later.',
+	'NO_SEARCH_LOAD'		=> '申し訳ありませんが、サーバの負荷が高いため現在検索機能を使用できません。しばらくしてから再度お試しください。',
 	'NO_SEARCH_TIME'		=> array(
 		1	=> '連続して検索することはできません。%d 秒後に再度お試しください。',
 	),

@@ -99,12 +99,12 @@ $lang = array_merge($lang, array(
 
 	'EXT_DETAILS'			=> 'モジュールの詳細情報',
 	'DISPLAY_NAME'			=> '表示名称',
-	'CLEAN_NAME'			=> 'Clean Name',
+	'CLEAN_NAME'			=> '識別名',
 	'TYPE'				=> 'タイプ',
 	'DESCRIPTION'			=> '説明',
 	'VERSION'			=> 'バージョン',
 	'HOMEPAGE'			=> '公式サイト',
-	'PATH'				=> 'File Path',
+	'PATH'				=> 'ファイルパス',
 	'TIME'				=> 'リリース日',
 	'LICENSE'			=> 'ライセンス',
 
@@ -115,7 +115,7 @@ $lang = array_merge($lang, array(
 	'AUTHOR_NAME'			=> '作成者',
 	'AUTHOR_EMAIL'			=> 'メールアドレス',
 	'AUTHOR_HOMEPAGE'		=> '公式サイト',
-	'AUTHOR_ROLE'			=> 'Role',
+	'AUTHOR_ROLE'			=> '役割',
 
 	'NOT_UP_TO_DATE'		=> '%s は更新されていません',
 	'UP_TO_DATE'			=> '%s は更新されています',

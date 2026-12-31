@@ -119,8 +119,8 @@ $lang = array_merge($lang, array(
 	'ADD_SMILIES'			=> 'スマイリーコードの追加',
 	'ADD_SMILEY_CODE'		=> 'スマイリーコードの追加',
 	'ADD_ICONS'				=> 'アイコンの追加',
-	'AFTER_ICONS'			=> 'After %s',
-	'AFTER_SMILIES'			=> 'After %s',
+	'AFTER_ICONS'			=> '%s の後',
+	'AFTER_SMILIES'			=> '%s の後',
 
 	'CODE'						=> 'コード',
 	'CURRENT_ICONS'				=> '現在使用中のアイコン',
@@ -142,7 +142,7 @@ $lang = array_merge($lang, array(
 	'EXPORT_SMILIES'			=> 'smilies.pak のエクスポート &amp; ダウンロード',
 	'EXPORT_SMILIES_EXPLAIN'	=> '%sこのリンクをクリックすると、インストール済みスマイリーの設定が <samp>smilies.pak</samp> としてパッケージ化されます。これをダウンロードすれば、すべてのスマイリーと <samp>smilies.pak</samp> 設定ファイルを含む <samp>.zip</samp> または <samp>.tgz</samp> ファイルを作成できます%s。',
 
-	'FIRST'			=> 'First',
+	'FIRST'			=> '先頭',
 
 	'ICONS_ADD'				=> 'アイコンの追加',
 	'ICONS_ADDED'			=> array(

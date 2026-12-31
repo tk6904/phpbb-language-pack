@@ -31,6 +31,9 @@ return array(
 	'acp/language.php' => array(
 		'LANGUAGE_PACK_ISO' => 'ISO',
 	),
+	'acp/permissions.php' => array(
+		'ACL_NEVER' => 'Never', // 説明文が NEVER を用語として使っている
+	),
 	'acp/posting.php' => array(
 		'BBCODE_USAGE_EXAMPLE' => '[highlight={COLOR}]{TEXT}[/highlight]<br /><br />[font={SIMPLETEXT1}]{SIMPLETEXT2}[/font]',
 		'HTML_REPLACEMENT_EXAMPLE' => '&lt;span style="background-color: {COLOR};"&gt;{TEXT}&lt;/span&gt;<br /><br />&lt;span style="font-family: {SIMPLETEXT1};"&gt;{SIMPLETEXT2}&lt;/span&gt;',
@@ -71,6 +74,7 @@ return array(
 		'NOTIFICATION_REFERENCE' => '"%1$s"',
 		'PIXEL' => 'px',
 		'PM' => 'PM',
+		'POST_BY_AUTHOR' => 'by', // 投稿者名と通報者名の両方の前に付くので「投稿者」と訳せない
 		'POWERED_BY' => 'Powered by %s',
 		'SKYPE' => 'Skype',
 		'TB' => 'TB',
